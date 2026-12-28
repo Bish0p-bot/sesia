@@ -1,0 +1,58 @@
+@import "tailwindcss" source(none);
+@source "../public/*.html";
+@source "../public/js/*.js";
+
+/* Палитра из приложения к билету № 19 */
+@theme {
+  --color-primary: #047857;
+  --color-accent: #2563eb;
+  --color-bg: #f3f6f4;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-danger: #dc2626;
+
+  --font-main: "Inter", sans-serif;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply rounded-lg px-4 py-2 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-surface hover:bg-primary/90;
+  }
+  .btn-outline {
+    @apply border border-text/20 bg-surface text-text hover:bg-bg;
+  }
+  .btn-accent {
+    @apply border border-accent/40 text-accent hover:bg-accent/10;
+  }
+  .btn-danger {
+    @apply border border-danger/40 text-danger hover:bg-danger/10;
+  }
+  .field {
+    @apply mt-1 w-full rounded-lg border border-text/20 bg-surface px-3 py-2 focus:border-accent focus:outline-2 focus:outline-accent/30;
+  }
+}
