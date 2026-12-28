@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Домашний бюджет</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex min-h-screen items-center justify-center bg-bg p-4 font-main text-text">
+  <main class="w-full max-w-sm rounded-2xl border border-text/10 bg-surface p-6 shadow-sm">
+    <h1 class="text-2xl font-bold text-primary">Домашний бюджет</h1>
+
+    <!-- Вход и регистрация -->
+    <section id="auth-section" hidden>
+      <h2 id="form-title" class="mt-1 text-text/70">Вход</h2>
+      <form id="auth-form" class="mt-5 space-y-4">
+        <label class="block text-sm font-medium">
+          Email
+          <input id="email" type="email" class="field" autocomplete="email" required>
+        </label>
+        <label class="block text-sm font-medium">
+          Пароль
+          <input id="password" type="password" class="field" autocomplete="current-password" minlength="6" required>
+        </label>
+        <p id="auth-error" class="text-sm text-danger" role="alert" hidden></p>
+        <button id="submit-btn" class="btn btn-primary w-full">Войти</button>
+      </form>
+      <button id="toggle-btn" type="button" class="mt-4 w-full text-sm text-accent hover:underline">
+        Нет аккаунта? Зарегистрироваться
+      </button>
+    </section>
+
+    <!-- Для пользователей без роли admin -->
+    <section id="denied-section" hidden>
+      <p class="mt-5 text-xl font-semibold text-danger">Нет доступа</p>
+      <p class="mt-2 text-sm text-text/70">
+        Вы вошли как <span id="denied-email" class="font-medium break-all text-text"></span>.
+        Страница управления открыта только администратору.
+      </p>
+      <button id="logout-btn" type="button" class="btn btn-outline mt-5 w-full">Выйти</button>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
